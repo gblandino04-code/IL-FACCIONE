@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Il Faccione</title><meta name="description" content="Otto minigiochi attorno a una faccia gigante. Umorismo per adulti."><meta name="robots" content="noindex"><meta name="theme-color" content="#0f7f83"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icona.png"><link rel="apple-touch-icon" href="apple.png"><style>@font-face{font-family:"Titan One";src:url(titan.2f15f138.woff2) format("woff2");font-display:swap}@font-face{font-family:Nunito;src:url(nunito.ba344451.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{--carta:#fff6e3;--ink:#1d1a2b;--giallo:#ffd23f;--rosa:#ff3d7f;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#05353d;color:var(--ink);font:700 16px/1.4 Nunito,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;touch-action:manipulation}
+#scena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+body[data-pag=gioco] #scena{cursor:crosshair}
+h1,h2,#conta,#carica strong,.volante,.zzz,.grosso,#stato{font-family:"Titan One","Arial Black",Impact,sans-serif;font-weight:400}
+button{font:inherit;color:var(--ink);background:var(--carta);border:3px solid var(--ink);border-radius:14px;padding:10px 18px;min-height:46px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}button:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.grosso{background:var(--giallo);font-size:21px;padding:12px 26px}
+.tondo{width:48px;height:48px;padding:9px;border-radius:50%}.tondo svg{width:100%;height:100%;display:block;fill:currentColor}.on,.off{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.off{display:none}.spento .on{display:none}.spento .off{display:block}
+#carica{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:14px;background:#0f7f83;color:var(--carta);text-align:center;padding:20px}#carica strong{font-size:clamp(44px,9vw,84px);line-height:1;color:var(--giallo);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}#carica span{width:min(300px,70vw);height:18px;border:3px solid var(--ink);border-radius:9px;background:#05353d;overflow:hidden}#carica i{display:block;height:100%;background:var(--giallo);transform:scaleX(.08);transform-origin:0 50%}
+.pag{position:fixed;z-index:3}
+#menu{inset:0 auto 0 0;width:min(46vw,560px);padding:clamp(18px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:16px;pointer-events:none}#menu>*{pointer-events:auto}
+h1{margin:0 0 4px;font-size:clamp(46px,6.3vw,88px);line-height:.92;color:var(--giallo);-webkit-text-stroke:clamp(5px,.7vw,10px) var(--ink);paint-order:stroke fill;transform:rotate(-3deg);transform-origin:0 100%;pointer-events:none!important}
+#tuttofila{align-self:flex-start;display:flex;align-items:baseline;gap:12px}#tuttofila small{font:900 14px Nunito,sans-serif}#tuttofila small:empty{display:none}
+#lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.carta{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;background:var(--c);color:#fff;padding:9px 14px;min-height:62px;line-height:1.15}.carta b{font-weight:900;font-size:17px;text-shadow:0 1px 0 rgb(0 0 0/.35)}.carta small{font-size:13px;opacity:.95}
+#menu .muto{position:absolute;right:auto;left:clamp(18px,3.4vw,44px);top:18px}
+.foglio{left:50%;bottom:clamp(14px,4vh,44px);transform:translateX(-50%);width:min(560px,calc(100vw - 28px));background:var(--carta);border:4px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);padding:18px 24px 22px;text-align:center;animation:su .28s cubic-bezier(.2,1.5,.5,1)}
+.foglio h2{margin:0;font-size:clamp(26px,4.4vw,38px);line-height:1.05}.foglio p{margin:8px 0 14px;font-size:17px}.riga{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.pt{font-size:62px;line-height:1.05;color:var(--rosa);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}.rec{margin-top:0!important}
+@keyframes su{from{transform:translate(-50%,60px);opacity:0}}
+#hud{position:fixed;inset:0;z-index:2;pointer-events:none}#hud button{pointer-events:auto}
+.angolo{position:absolute;top:14px;display:flex;gap:10px;align-items:center}.sx{left:26px;flex-direction:column;align-items:flex-start;gap:6px}.dx{right:16px}
+#punti{font-size:46px;line-height:1;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;min-width:1ch}.bum{animation:bum .25s}@keyframes bum{40%{transform:scale(1.28)}}
+#vite{display:flex;gap:6px}#vite i{width:22px;height:20px;background:var(--rosa);border:3px solid var(--ink);border-radius:50% 50% 46% 46%}#vite i.persa{background:rgb(0 0 0/.35)}
+.orologio{background:var(--carta);border:3px solid var(--ink);border-radius:14px;min-width:62px;height:48px;display:grid;place-items:center;padding:0 10px}#tempo{font-size:26px;line-height:1}#tempo.poco{color:#d4145a}
+#stato{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:clamp(18px,2.6vw,28px);color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;white-space:nowrap}
+#barra{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(440px,70vw);color:#fff;text-align:center;font-weight:900;text-shadow:0 2px 0 var(--ink),0 0 4px var(--ink)}#barra div{height:24px;border:4px solid var(--ink);border-radius:12px;background:rgb(0 0 0/.45);overflow:hidden}#barra i{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--giallo)}
+#modello{position:absolute;left:18px;top:104px;background:var(--carta);border:4px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:8px 12px 10px;display:grid;justify-items:center;transform:rotate(-3deg)}#modello canvas{width:104px;height:auto;display:block}
+#gauge{position:absolute;right:clamp(20px,16vw,230px);top:50%;transform:translateY(-50%);width:54px;height:min(380px,54vh);border:5px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);background:linear-gradient(#8be04e 0 12%,#ffd23f 12% 34%,#ff9a3d 34% 62%,#e2473d 62%)}#gauge.angolo{display:block;background:linear-gradient(#e2473d 0 16%,#ffd23f 16% 38%,#8be04e 38% 62%,#ffd23f 62% 84%,#e2473d 84%)}#gauge b{position:absolute;left:-16px;right:-16px;height:12px;margin-bottom:-6px;bottom:0;background:#fff;border:4px solid var(--ink);border-radius:8px}
+#tasto1{position:absolute;right:20px;bottom:22px}
+#fumetto{position:fixed;z-index:4;left:min(66vw,calc(50vw + 330px));top:15vh;max-width:min(300px,31vw);background:#fff;border:4px solid var(--ink);border-radius:22px;padding:13px 18px;min-width:96px;font-weight:900;font-size:clamp(16px,1.5vw,20px);line-height:1.25;transform:scale(0) rotate(4deg);transform-origin:0 100%;transition:transform .16s;pointer-events:none}#fumetto.su{transform:scale(1) rotate(1.5deg);transition:transform .26s cubic-bezier(.2,1.7,.5,1)}
+#fumetto::after{content:"";position:absolute;left:-19px;bottom:22px;width:26px;height:22px;background:#fff;border:solid var(--ink);border-width:0 0 4px 4px;transform:skewX(38deg);border-bottom-left-radius:6px}
+body[data-pag=menu] #fumetto{left:auto;right:18px;top:9vh;transform-origin:20% 110%}body[data-pag=menu] #fumetto::after{left:40px;bottom:-17px;width:24px;height:24px;border-width:0 4px 4px 0;transform:rotate(45deg) skew(12deg,12deg)}
+#conta{position:fixed;inset:0;z-index:5;display:grid;place-items:center;font-size:min(34vw,260px);color:var(--giallo);-webkit-text-stroke:18px var(--ink);paint-order:stroke fill;pointer-events:none}
+.volante{position:fixed;z-index:4;transform:translate(-50%,-50%);font-size:32px;color:var(--giallo);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;pointer-events:none;animation:vola .95s ease-out forwards;white-space:nowrap}@keyframes vola{to{transform:translate(-50%,-150px);opacity:0}}
+.zzz{position:fixed;z-index:2;font-style:normal;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;pointer-events:none;animation:zz 1.7s ease-out forwards}@keyframes zz{to{transform:translate(110px,-170px) rotate(24deg);opacity:0}}
+.stretto #menu{inset:auto 0 0 0;width:auto;padding:12px 14px 16px;gap:10px;justify-content:flex-end}.stretto h1{font-size:46px;text-align:center;transform:rotate(-2deg);transform-origin:50% 100%}.stretto #tuttofila{align-self:stretch;justify-content:center;font-size:18px;padding:8px}.stretto #lista{gap:8px}.stretto .carta{min-height:50px;padding:5px 10px}.stretto .carta b{font-size:15px}.stretto #menu .muto{position:fixed;top:12px;left:12px}
+.stretto #fumetto,.stretto[data-pag=menu] #fumetto{left:12px;right:12px;top:74px;max-width:none;width:fit-content;margin:auto;transform-origin:50% 120%}.stretto #fumetto::after{display:none}.stretto #stato{top:70px}.stretto #punti{font-size:36px}.stretto #gauge{right:22px}.stretto #modello{top:100px;left:8px;padding:5px 8px}.stretto #modello canvas{width:70px}
+@media(max-height:720px){.carta{min-height:52px;padding:6px 14px}#menu{gap:11px}h1{font-size:clamp(40px,5.2vw,66px)}}
+@media(prefers-reduced-motion:reduce){.foglio,.bum,.zzz{animation-duration:.01s}}
+
+.pt,#punti,#tempo{font-family:Nunito,"Arial Black",sans-serif;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stretto:not([data-pag=menu]) #fumetto{top:auto;bottom:max(96px,13vh)}.stretto[data-pag=fine] #fumetto,.stretto[data-pag=pronti] #fumetto,.stretto[data-pag=pausa] #fumetto{bottom:auto;top:74px}
+
+/* telefoni: bordi arrotondati e tacca, telefono in orizzontale */
+.angolo{top:max(14px,env(safe-area-inset-top))}.sx{left:max(26px,env(safe-area-inset-left))}.dx{right:max(16px,env(safe-area-inset-right))}#tasto1{bottom:max(22px,env(safe-area-inset-bottom));right:max(20px,env(safe-area-inset-right))}.foglio{bottom:max(14px,4vh,env(safe-area-inset-bottom))}.stretto .sx{left:max(18px,env(safe-area-inset-left))}
+.stretto #menu{padding-bottom:max(16px,env(safe-area-inset-bottom))}.stretto #menu .muto{top:max(12px,env(safe-area-inset-top))}
+@media(max-height:480px) and (orientation:landscape){body[data-pag=menu] #fumetto{right:72px!important;left:auto!important;top:14px!important;margin:0!important;max-width:30vw!important}#menu{inset:0 auto 0 0!important;width:min(56vw,480px)!important;padding:10px 12px 10px max(14px,env(safe-area-inset-left))!important;gap:7px!important;justify-content:center!important}h1,.stretto h1{font-size:34px;text-align:left}#tuttofila,.stretto #tuttofila{align-self:flex-start;font-size:16px;padding:6px 14px;min-height:40px}#lista{gap:6px}.carta,.stretto .carta{min-height:44px;padding:4px 10px}.carta b{font-size:14px}.carta small{font-size:11px}#menu .muto,.stretto #menu .muto{position:fixed;left:auto;right:max(12px,env(safe-area-inset-right));top:10px}.foglio{padding:10px 18px 14px}.foglio h2{font-size:24px}.foglio p{margin:4px 0 8px;font-size:15px}.pt{font-size:40px}#modello{top:64px}#modello canvas{width:64px}}
+</style></head>
+<body data-pag="carica">
+<canvas id="scena" aria-label="Il Faccione, scena del gioco"></canvas>
+<div id="carica"><strong>Il Faccione</strong><b>Si sta svegliando...</b><span><i></i></span></div>
+
+<section id="menu" class="pag" hidden>
+  <h1>Il Faccione</h1>
+  <button id="tuttofila" class="grosso">Gioca tutto di fila <small id="totale"></small></button>
+  <div id="lista"></div>
+  <button class="muto tondo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+</section>
+<section id="pronti" class="pag foglio" hidden><h2></h2><p></p><div class="riga"><button class="via grosso">Gioca</button><button class="almenu">Menu</button></div></section>
+<section id="fine" class="pag foglio" hidden><h2></h2><div class="pt"></div><p class="rec"></p><div class="riga"><button class="rigioca grosso">Rigioca</button><button class="avanti">Altro gioco</button><button class="almenu">Menu</button></div></section>
+<section id="pausa" class="pag foglio" hidden><h2>Pausa</h2><div class="riga"><button class="via grosso">Continua</button><button class="almenu">Menu</button></div></section>
+
+<div id="hud" hidden>
+  <div class="angolo sx"><div id="punti">0</div><div id="vite" role="img"></div></div>
+  <div id="stato"></div>
+  <div class="angolo dx"><div class="orologio"><span id="tempo">0</span></div><button class="muto tondo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button><button id="pausab" class="tondo" type="button" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button></div>
+  <div id="barra" hidden><span></span><div><i></i></div></div>
+  <div id="modello" hidden></div>
+  <div id="gauge" hidden><b></b></div>
+  <button id="tasto1" class="grosso" hidden></button>
+</div>
+<div id="fumetto" role="status" aria-live="polite"></div>
+<div id="conta" hidden></div>
+<script>(async()=>{const N={"testa.bin":["testa.1f29d39e.bin",3271746],"pelle.webp":["pelle.87168748.webp",295152],"pellep.webp":["pellep.5c2f0b67.webp",159974],"pelle_sorriso.webp":["pelle_sorriso.b77f5cb9.webp",294778],"pelle_sorrisop.webp":["pelle_sorrisop.c5b5f852.webp",158376],"pelle_senza.webp":["pelle_senza.15016393.webp",73802],"pelle_senzap.webp":["pelle_senzap.69338ae2.webp",17150],"rilievo.webp":["rilievo.11c99533.webp",300150],"rilievop.webp":["rilievop.9c2eb9b5.webp",184274],"occhio.webp":["occhio.8885257e.webp",15902],"occhiop.webp":["occhiop.09f6a402.webp",6596],"fondo.webp":["fondo.b8c779ea.webp",11602],"fondop.webp":["fondop.7aece6c2.webp",4314],"voci.bin":["voci.11eb3769.bin",2874548],"titan.woff2":["titan.2f15f138.woff2",10752],"nunito.woff2":["nunito.ba344451.woff2",39128],"gioco.bin":["gioco.86020d37.bin",220428]},b=document.querySelector('#carica b'),bar=document.querySelector('#carica i'),leg=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900,img=["pelle", "pelle_sorriso", "pelle_senza", "rilievo", "occhio", "fondo"];
+try{if(!window.DecompressionStream)throw 1;const im={};for(const k of img)im['gioco_'+k]=N[k+(leg?'p':'')+'.webp'][0];
+const T0=[N['gioco.bin'],N['testa.bin'],...img.map(k=>N[k+(leg?'p':'')+'.webp'])],tot=T0.reduce((a,x)=>a+x[1],0);let fatto=0;
+const prendi=async x=>{const r=await fetch(x[0]);if(!r.ok)throw Error('rete');const q=r.body.getReader(),p=[];for(;;){const{done,value}=await q.read();if(done)break;p.push(value);fatto+=value.length;bar.style.transform='scaleX('+.85*Math.min(1,fatto/tot)+')'}return new Blob(p)},
+apri=x=>new Response(x.stream().pipeThrough(new DecompressionStream('deflate-raw')));
+b.textContent='Si sta svegliando...';const[g,t,...f]=await Promise.all(T0.map(prendi));const G=await apri(g).json(),s=new Uint8Array(await apri(t).arrayBuffer()),o=new Uint8Array(s.length),L={f32:4,u32:4,i16:2,i8:1};
+for(const[ti,a,n]of Object.values(G.tab)){const w=L[ti];if(w===1)o.set(s.subarray(a,a+n),a);else for(let j=0;j<w;j++){const d=a+j*n;for(let i=0;i<n;i++)o[a+i*w+j]=s[d+i]}}
+img.forEach((k,i)=>im['gioco_'+k]=URL.createObjectURL(new Blob([f[i]],{type:'image/webp'})));window.TESTA={mani:G.mani,tab:G.tab,raw:o.buffer,img:im};
+for(const x of G.js){const e=document.createElement('script');e.textContent=x;document.head.append(e);e.remove()}
+const v=await(await fetch(N['voci.bin'][0])).arrayBuffer(),n=new DataView(v).getUint32(0,true),I=JSON.parse(new TextDecoder().decode(new Uint8Array(v,4,n)));let p=4+n;const V={};for(const[k,d,l]of I){V[k]=[d,v.slice(p,p+l)];p+=l}SUONI.aggiungiVoci(V);
+}catch(e){console.error(e);if(!window.PARTITA)b.textContent=e===1?'Questo browser e troppo vecchio: aggiornalo e riprova.':'Caricamento non riuscito. Controlla la connessione e ricarica la pagina.'}})()</script>
+</body></html>
