@@ -133,16 +133,28 @@ a{color:var(--ciano)}kbd{display:inline-block;font:inherit;color:#17130a;backgro
 [data-pag=finali] .vela{opacity:1;background:rgb(4 4 12/.66)}.finali{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.finc{border:1px solid rgb(255 246 216/.28);padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;min-height:12.5rem}.finc.su{border-color:#ffd84a}.finali .finc h3{margin:0;font-size:2.1rem;text-transform:none}.finc p{margin:0;flex:1}.finc:not(.su) h3{opacity:.45;letter-spacing:-.05em}.faz{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}.spoiler{color:#ff9a7a;flex-basis:100%!important}@media(max-width:760px){.finali{grid-template-columns:1fr}}
 
 
-.ricordi{display:flex;flex-direction:column;gap:.6rem;overflow:auto;min-height:0}.ricordi .fila{display:grid;grid-template-columns:10rem repeat(3,1fr);gap:1rem;align-items:center;padding:.5rem .8rem;background:linear-gradient(#0d0705,#170d08)}.ricordi .fila>b{font-size:2.5rem;font-weight:400;line-height:1;align-self:center;text-transform:capitalize}.ricordi .fila.piena>b{color:var(--giallo)}.ricordi .ricordo{display:flex;gap:1rem;align-items:center;min-width:0}.ricordi .fig{flex:none;width:9rem;height:9rem;background:#0a0604 url(img/ricordi.webp?fc9ad338cf) 0 0/400% 300%;font-style:normal}.ricordi .fig.vuota{background:#0a0604;display:grid;place-items:center;font-size:5rem;opacity:.35}.ricordi strong{display:block;font-size:2.3rem;line-height:1;font-weight:400;color:var(--giallo)}.ricordi strong::first-letter{text-transform:uppercase}.ricordi p{font-size:1.95rem;line-height:1;margin:.3rem 0 0}.ricordi .manca{opacity:.55}.verticale .ricordi .fila{grid-template-columns:1fr}
+.ricordi{display:flex;flex-direction:column;gap:.6rem;overflow:auto;min-height:0}.ricordi .fila{display:grid;grid-template-columns:10rem repeat(3,1fr);gap:1rem;align-items:center;padding:.5rem .8rem;background:linear-gradient(#0d0705,#170d08)}.ricordi .fila>b{font-size:2.5rem;font-weight:400;line-height:1;align-self:center;text-transform:capitalize}.ricordi .fila.piena>b{color:var(--giallo)}.ricordi .ricordo{display:flex;gap:1rem;align-items:center;min-width:0}.ricordi .fig{flex:none;width:9rem;height:9rem;background:#0a0604 url(img/ricordi.webp?080d7ac03e) 0 0/400% 300%;font-style:normal}.ricordi .fig.vuota{background:#0a0604;display:grid;place-items:center;font-size:5rem;opacity:.35}.ricordi strong{display:block;font-size:2.3rem;line-height:1;font-weight:400;color:var(--giallo)}.ricordi strong::first-letter{text-transform:uppercase}.ricordi p{font-size:1.95rem;line-height:1;margin:.3rem 0 0}.ricordi .manca{opacity:.55}.verticale .ricordi .fila{grid-template-columns:1fr}
 
 .vhs.lontana canvas{filter:grayscale(1) brightness(.42)}.vhs.lontana.scelta2 canvas,.vhs.lontana.qui canvas{filter:grayscale(.6) brightness(.75)}[data-pag=filmati] .vela{opacity:1;background:rgb(4 4 12/.66)}
+
+
+.timer11{right:3rem;top:2.4rem;display:flex;align-items:center;gap:.9rem;background:rgb(0 0 0/.48);border:1px solid rgb(255 246 216/.28);padding:.45rem 1.2rem .35rem;opacity:0;transition:opacity .25s;pointer-events:none}.timer11.su{opacity:.92}.timer11 .dot{width:.9rem;height:.9rem;border-radius:50%;background:#ff3b2f;box-shadow:0 0 .8rem #ff3b2f}.timer11 b{font-size:3.2rem;line-height:1;letter-spacing:.06em;color:#fff6d8}.timer11 small{font-size:1.8rem;opacity:.75;margin-left:.3rem}.timer11.rosso{border-color:rgb(255 60 40/.7);background:rgb(48 4 4/.62)}.timer11.rosso b{color:#ff5a48}.timer11.calmo{border-color:rgb(90 235 140/.55);background:rgb(6 32 16/.55)}.timer11.calmo .dot{background:#52f28a;box-shadow:0 0 .8rem #52f28a}.timer11.calmo b{color:#c4ffd8}
+.bordo11{inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 9rem 1.8rem rgb(210 18 14/.58);transition:opacity .08s}
+.jump11{inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,rgb(255 245 220/.18),rgb(220 20 12/.68) 65%,rgb(12 0 0/.92) 100%)}
+.riavHud{position:fixed;right:22px;bottom:24px;display:flex;align-items:center;gap:10px;padding:7px 13px;background:rgb(14 13 10/.78);border:1px solid rgb(236 206 96/.55);color:#ffe990;font:18px/1 Nastro,VT323,monospace;letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .2s}
+.riavHud.su{opacity:1}
+.riavHud .dot{width:9px;height:9px;border-radius:50%;background:#ffe45c;box-shadow:0 0 8px #ffe45c}
+.riavHud.rec{border-color:#ff4c38;color:#ffd0c8}.riavHud.rec .dot{background:#ff3b28;box-shadow:0 0 10px #ff3b28}
+.riavHud.copia{border-color:#ffd84a;color:#fff2b0}
+.riavHud.attesa{opacity:.65;border-color:rgb(200 190 160/.3);color:#c2bca8}.riavHud.attesa .dot{background:#888;box-shadow:none}
+.riavHud small{font-size:13px;opacity:.78;margin-left:4px}
 </style>
 </head>
 <body>
 <canvas id="tela" aria-label="Mi siddia, gioco horror in prima persona"></canvas>
 <div id="ui" data-pag="avvio"></div>
 <noscript><p style="padding:2em;font:20px monospace">Per giocare serve JavaScript.</p></noscript>
-<script>(async()=>{const V='fc9ad338cf',dorme=m=>new Promise(r=>setTimeout(r,m)),u=n=>n+'?'+V,
+<script>(async()=>{const V='080d7ac03e',dorme=m=>new Promise(r=>setTimeout(r,m)),u=n=>n+'?'+V,
 prendi=async(n,f,z)=>{for(let i=0;;i++)try{const r=await fetch(u(n+(z?'.z':'')));if(!r.ok)throw Object.assign(new Error(n+' '+r.status),{manca:r.status===404});return await(z?new Response(r.body.pipeThrough(new DecompressionStream('deflate-raw'))):r)[f]()}catch(e){if(i>2||e.manca)throw e;await dorme(300*(i+1)**2)}};
 const dice=t=>{document.getElementById('ui').innerHTML='<p style="position:fixed;inset:0;display:grid;place-items:center;background:#0b0f7e;color:#fff6d8;font:24px monospace;text-align:center;padding:2em">'+t+'</p>'};
 if(!window.DecompressionStream)return dice('Questo browser è troppo vecchio.<br>Aggiornalo e riprova.');
