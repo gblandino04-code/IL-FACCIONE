@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="Mi siddia: gioco horror nelle Backrooms, da solo o online con gli amici.">
 <meta name="theme-color" content="#0b0f7e">
 <title>Mi siddia</title>
@@ -133,7 +133,7 @@ a{color:var(--ciano)}kbd{display:inline-block;font:inherit;color:#17130a;backgro
 [data-pag=finali] .vela{opacity:1;background:rgb(4 4 12/.66)}.finali{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.finc{border:1px solid rgb(255 246 216/.28);padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;min-height:12.5rem}.finc.su{border-color:#ffd84a}.finali .finc h3{margin:0;font-size:2.1rem;text-transform:none}.finc p{margin:0;flex:1}.finc:not(.su) h3{opacity:.45;letter-spacing:-.05em}.faz{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}.spoiler{color:#ff9a7a;flex-basis:100%!important}@media(max-width:760px){.finali{grid-template-columns:1fr}}
 
 
-.ricordi{display:flex;flex-direction:column;gap:.6rem;overflow:auto;min-height:0}.ricordi .fila{display:grid;grid-template-columns:10rem repeat(3,1fr);gap:1rem;align-items:center;padding:.5rem .8rem;background:linear-gradient(#0d0705,#170d08)}.ricordi .fila>b{font-size:2.5rem;font-weight:400;line-height:1;align-self:center;text-transform:capitalize}.ricordi .fila.piena>b{color:var(--giallo)}.ricordi .ricordo{display:flex;gap:1rem;align-items:center;min-width:0}.ricordi .fig{flex:none;width:9rem;height:9rem;background:#0a0604 url(img/ricordi.webp?33fd33d36e) 0 0/400% 300%;font-style:normal}.ricordi .fig.vuota{background:#0a0604;display:grid;place-items:center;font-size:5rem;opacity:.35}.ricordi strong{display:block;font-size:2.3rem;line-height:1;font-weight:400;color:var(--giallo)}.ricordi strong::first-letter{text-transform:uppercase}.ricordi p{font-size:1.95rem;line-height:1;margin:.3rem 0 0}.ricordi .manca{opacity:.55}.verticale .ricordi .fila{grid-template-columns:1fr}
+.ricordi{display:flex;flex-direction:column;gap:.6rem;overflow:auto;min-height:0}.ricordi .fila{display:grid;grid-template-columns:10rem repeat(3,1fr);gap:1rem;align-items:center;padding:.5rem .8rem;background:linear-gradient(#0d0705,#170d08)}.ricordi .fila>b{font-size:2.5rem;font-weight:400;line-height:1;align-self:center;text-transform:capitalize}.ricordi .fila.piena>b{color:var(--giallo)}.ricordi .ricordo{display:flex;gap:1rem;align-items:center;min-width:0}.ricordi .fig{flex:none;width:9rem;height:9rem;background:#0a0604 url(img/ricordi.webp?6c0c078cc7) 0 0/400% 300%;font-style:normal}.ricordi .fig.vuota{background:#0a0604;display:grid;place-items:center;font-size:5rem;opacity:.35}.ricordi strong{display:block;font-size:2.3rem;line-height:1;font-weight:400;color:var(--giallo)}.ricordi strong::first-letter{text-transform:uppercase}.ricordi p{font-size:1.95rem;line-height:1;margin:.3rem 0 0}.ricordi .manca{opacity:.55}.verticale .ricordi .fila{grid-template-columns:1fr}
 
 .vhs.lontana canvas{filter:grayscale(1) brightness(.42)}.vhs.lontana.scelta2 canvas,.vhs.lontana.qui canvas{filter:grayscale(.6) brightness(.75)}[data-pag=filmati] .vela{opacity:1;background:rgb(4 4 12/.66)}
 
@@ -148,13 +148,37 @@ a{color:var(--ciano)}kbd{display:inline-block;font:inherit;color:#17130a;backgro
 .riavHud.copia{border-color:#ffd84a;color:#fff2b0}
 .riavHud.attesa{opacity:.65;border-color:rgb(200 190 160/.3);color:#c2bca8}.riavHud.attesa .dot{background:#888;box-shadow:none}
 .riavHud small{font-size:13px;opacity:.78;margin-left:4px}
+
+
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tocco-si,.tocco-si body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.tocco-si #tela,.tocco-si #enigma,.tocco{touch-action:none}
+#ui>.tocco{--t:clamp(42px,13.5vmin,68px);--g:8px;--dx:max(12px,env(safe-area-inset-right));--sx:max(12px,env(safe-area-inset-left));--giu:max(12px,env(safe-area-inset-bottom));z-index:3;visibility:hidden;font:16px/1 'VT323','Nastro',monospace}
+#ui>.tocco.su{visibility:visible}
+.tk{position:absolute;display:grid;place-items:center;width:var(--t);height:var(--t);border-radius:50%;border:2px solid rgb(255 246 216/.55);background:rgb(0 0 0/.38);color:#fff6d8;font-size:clamp(12px,3.7vmin,17px);pointer-events:auto;touch-action:none;opacity:.8}
+.tk.su{background:#ffe45c;color:#191202;opacity:1}.tk.via{display:none}
+.tk-usa{--k:calc(var(--t)*1.45);width:var(--k);height:var(--k);right:var(--dx);bottom:var(--giu);font-size:clamp(18px,6vmin,28px)}.tk-usa.pronto{border-color:#ffe45c;color:#ffe45c;opacity:1;box-shadow:0 0 14px rgb(255 228 92/.55)}.tk-usa.su{color:#191202}
+.tk-salta{right:calc(var(--dx) + var(--t)*1.45 + var(--g));bottom:var(--giu)}
+.tk-giu{right:calc(var(--dx) + var(--t)*1.45 + var(--g));bottom:calc(var(--giu) + var(--t) + var(--g))}
+.tk-oggetto{right:var(--dx);bottom:calc(var(--giu) + var(--t)*1.45 + var(--g))}
+.tk-lascia{right:calc(var(--dx) + var(--t) + var(--g));bottom:calc(var(--giu) + var(--t)*2 + var(--g)*2)}
+.tk-torcia{right:var(--dx);bottom:calc(var(--giu) + var(--t)*2.45 + var(--g)*2)}
+.tk-menu{right:var(--dx);top:12px}.tk-diario{right:calc(var(--dx) + var(--t) + var(--g));top:12px}.tk-video{right:calc(var(--dx) + var(--t)*2 + var(--g)*2);top:12px}.tk-fischio{right:calc(var(--dx) + var(--t)*3 + var(--g)*3);top:12px}.tk-parla{right:calc(var(--dx) + var(--t)*4 + var(--g)*4);top:12px}
+.tk-notte{right:calc(var(--dx) + var(--t)*2 + var(--g)*2);top:calc(20px + var(--t))}.tk-piu{right:calc(var(--dx) + var(--t)*3 + var(--g)*3);top:calc(20px + var(--t));font-size:26px}.tk-meno{right:calc(var(--dx) + var(--t)*4 + var(--g)*4);top:calc(20px + var(--t));font-size:26px}
+.tk-corri{left:var(--sx);bottom:calc(var(--giu) + 130px)}.tk-riavvolgi{left:calc(var(--sx) + var(--t) + var(--g));bottom:calc(var(--giu) + 130px)}
+.tk-ora{--k:calc(var(--t)*1.7);width:var(--k);height:var(--k);left:calc(var(--sx) + 20px);bottom:calc(var(--giu) + 14px);font-size:clamp(20px,7vmin,32px);border-color:#ffbf47;color:#ffbf47;background:rgb(0 0 0/.6);opacity:1}
+.tk-esci{left:var(--sx);top:12px;font-size:26px;background:rgb(0 0 0/.7)}.tk-ok{left:var(--sx);bottom:var(--giu);font-size:22px;background:rgb(0 0 0/.7)}
+.tk-base{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid rgb(255 246 216/.5);background:rgb(0 0 0/.25);left:calc(var(--sx) + 72px);top:calc(100% - var(--giu) - 62px);opacity:.45}.tk-base.su{opacity:.95}.tk-pomo{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgb(255 246 216/.75)}.tk-base:not(.su) .tk-pomo{transform:none!important}
+.occupato .tk-base,.riflessi .tk-base,.riflessi .tk-corri{visibility:hidden}
+.tocco-si .zaino{right:auto;left:50%;transform:translateX(-50%);bottom:.8rem;align-items:center}.tocco-si .posto{pointer-events:auto}.tocco-si .misure{bottom:auto;top:15rem}.tocco-si .sottotitoli{bottom:14.5rem;max-width:56vw}.tocco-si .aiuto,.tocco-si .clicca{display:none}
+.tocco-si .pagina{overflow:auto;place-items:safe center;touch-action:pan-x pan-y}
 </style>
 </head>
 <body>
 <canvas id="tela" aria-label="Mi siddia, gioco horror in prima persona"></canvas>
 <div id="ui" data-pag="avvio"></div>
 <noscript><p style="padding:2em;font:20px monospace">Per giocare serve JavaScript.</p></noscript>
-<script>(async()=>{const V='33fd33d36e',dorme=m=>new Promise(r=>setTimeout(r,m)),u=n=>n+'?'+V,
+<script>(async()=>{const V='6c0c078cc7',dorme=m=>new Promise(r=>setTimeout(r,m)),u=n=>n+'?'+V,
 prendi=async(n,f,z)=>{for(let i=0;;i++)try{const r=await fetch(u(n+(z?'.z':'')));if(!r.ok)throw Object.assign(new Error(n+' '+r.status),{manca:r.status===404});return await(z?new Response(r.body.pipeThrough(new DecompressionStream('deflate-raw'))):r)[f]()}catch(e){if(i>2||e.manca)throw e;await dorme(300*(i+1)**2)}};
 const dice=t=>{document.getElementById('ui').innerHTML='<p style="position:fixed;inset:0;display:grid;place-items:center;background:#0b0f7e;color:#fff6d8;font:24px monospace;text-align:center;padding:2em">'+t+'</p>'};
 if(!window.DecompressionStream)return dice('Questo browser è troppo vecchio.<br>Aggiornalo e riprova.');
